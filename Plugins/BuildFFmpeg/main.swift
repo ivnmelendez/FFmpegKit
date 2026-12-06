@@ -93,14 +93,11 @@ extension Build {
         }
 
         if librarys.isEmpty {
-            librarys.append(contentsOf: [.libshaderc, .vulkan, .lcms2, .libplacebo, .libdav1d, .gmp, .nettle, .gnutls, .readline, .libsmbclient, .libsrt, .libzvbi, .libfreetype, .libfribidi, .libharfbuzz, .libass, .libfontconfig, .libbluray, .FFmpeg, .libmpv])
+            librarys.append(contentsOf: [.libshaderc, .vulkan, .lcms2, .libplacebo, .libdav1d, .gmp, .nettle, .gnutls, .libsrt, .libfreetype, .libfribidi, .libharfbuzz, .libass, .libfontconfig, .libbluray, .FFmpeg])
         }
-        if BaseBuild.disableGPL {
-            librarys.removeAll {
-                $0 == .readline || $0 == .libsmbclient
-            }
-        } else {
-            Build.ffmpegConfiguers.append("--enable-gpl")
+        BaseBuild.disableGPL = true
+        librarys.removeAll {
+            $0 == .readline || $0 == .libsmbclient || $0 == .libzvbi
         }
         for library in librarys {
             try library.build.buildALL()
@@ -747,7 +744,7 @@ enum PlatformType: String, CaseIterable {
     var minVersion: String {
         switch self {
         case .ios, .isimulator:
-            return "13.0"
+            return "17.0"
         case .tvos, .tvsimulator:
             return "13.0"
         case .macos:

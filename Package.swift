@@ -43,13 +43,11 @@ let package = Package(
                 "lcms2",
                 "libdav1d",
                 "libplacebo",
-                .target(name: "libzvbi", condition: .when(platforms: [.macOS, .iOS, .tvOS, .visionOS])),
                 "libsrt",
                 "libfreetype", "libfribidi", "libharfbuzz", "libass",
                 "libfontconfig",
                 .target(name: "libbluray", condition: .when(platforms: [.macOS])),
                 "gmp", "nettle", "hogweed", "gnutls",
-                "libsmbclient",
                 "Libavcodec", "Libavdevice", "Libavfilter", "Libavformat", "Libavutil", "Libswresample", "Libswscale",
             ],
             linkerSettings: [
@@ -186,10 +184,6 @@ let package = Package(
             path: "Sources/libsrt.xcframework"
         ),
         .binaryTarget(
-            name: "libzvbi",
-            path: "Sources/libzvbi.xcframework"
-        ),
-        .binaryTarget(
             name: "libfreetype",
             path: "Sources/libfreetype.xcframework"
         ),
@@ -232,10 +226,6 @@ let package = Package(
         .binaryTarget(
             name: "gnutls",
             path: "Sources/gnutls.xcframework"
-        ),
-        .binaryTarget(
-            name: "libsmbclient",
-            path: "Sources/libsmbclient.xcframework"
         ),
 //        .binaryTarget(
 //            name: "libssl",
