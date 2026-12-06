@@ -264,7 +264,7 @@ class BuildFFMPEG: BaseBuild {
         // Documentation options:
         "--disable-doc", "--disable-htmlpages", "--disable-manpages", "--disable-podpages", "--disable-txtpages",
         // Component options:
-        "--enable-avcodec", "--enable-avformat", "--enable-avutil", "--enable-network", "--enable-swresample", "--enable-swscale",
+        "--enable-avcodec", "--enable-avformat", "--enable-avutil", "--enable-network", "--enable-securetransport", "--enable-swresample", "--enable-swscale",
         "--disable-devices", "--disable-outdevs", "--disable-indevs", "--disable-postproc",
         "--enable-indev=lavfi",
         // ,"--disable-pthreads"
